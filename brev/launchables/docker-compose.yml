@@ -1,0 +1,45 @@
+name: intro-to-python
+
+x-config:
+  image: &image ghcr.io/lawrencegray-brt/intro-python-base:latest
+  working-dir: &working-dir /intro-to-python
+  default-jupyter-url: &default-jupyter-url ["/lab/tree/intro-to-python/Start_Here.ipynb?file-browser-path=/intro-to-python"]
+  common-env: &common-env
+    BREV_ENV_ID: ${BREV_ENV_ID:-}
+    ITP_RUN_TESTS: ${ITP_RUN_TESTS:-}
+    ITP_TEST_ARGS: ${ITP_TEST_ARGS:-}
+    ITP_USER: ${ITP_USER:-student}
+    ITP_UID: ${ITP_UID:-1000}
+    ITP_GID: ${ITP_GID:-1000}
+  common-service: &common-service
+    pull_policy: missing
+    volumes:
+      - intro-to-python:/intro-to-python
+    environment: *common-env
+    user: root
+    working_dir: *working-dir
+
+services:
+  base:
+    <<: *common-service
+    image: *image
+    entrypoint: ["/intro-to-python/brev/entrypoint.bash", "base"]
+    build:
+      context: ../..
+      dockerfile: brev/images/dockerfile
+      target: base
+    restart: "no"
+  jupyter:
+    <<: *common-service
+    image: *image
+    entrypoint: ["/intro-to-python/brev/entrypoint.bash", "jupyter"]
+    command: *default-jupyter-url
+    depends_on:
+      base:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8888:8888" # JupyterLab
+
+volumes:
+  intro-to-python:

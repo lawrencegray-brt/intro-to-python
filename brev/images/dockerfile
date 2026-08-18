@@ -1,0 +1,54 @@
+# syntax=docker/dockerfile:1
+#
+# One dockerfile, one published image:
+#
+#   base   weeks 1-5   CPU   Python 3.12 + JupyterLab + requests
+#
+# This course is pure Python — no datasets or model weights to prefetch. The
+# only runtime network use is Week 5's Deck of Cards API, a live REST API the
+# notebooks call by design (tiny responses; nothing to bake in).
+#
+# Build context is the repo root, e.g.:
+#   docker build -f brev/images/dockerfile --target base -t ghcr.io/lawrencegray-brt/intro-python-base:latest .
+#
+# Layer order matters: dependencies first, then COPY of the repo — so editing
+# a notebook never reinstalls the Python stack.
+
+# ---------------------------------------------------------------------------
+# CPU base: shared dependency layer
+# ---------------------------------------------------------------------------
+FROM python:3.12-slim-bookworm AS cpu-base
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_ROOT_USER_ACTION=ignore
+
+RUN apt-get update -y \
+ && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    ca-certificates \
+    gosu \
+    sudo \
+ && apt-get clean -y \
+ && rm -rf /var/lib/apt/lists/*
+
+# Enable passwordless sudo for all users and pass through environment and path
+RUN echo 'ALL ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers \
+ && sed -i -e 's/^Defaults\s*env_reset/Defaults !env_reset/' -e 's/^Defaults\s*secure_path=/#&/' /etc/sudoers
+
+COPY brev/images/requirements-common.txt /opt/
+RUN pip install --no-cache-dir -r /opt/requirements-common.txt
+
+# Disable unnecessary default Jupyter extensions
+RUN python -m jupyter labextension disable "@jupyterlab/apputils-extension:announcements" \
+ && python -m jupyter labextension disable "@jupyterlab/console-extension:tracker"
+
+# ---------------------------------------------------------------------------
+# base: the published course image (weeks 1-5)
+# ---------------------------------------------------------------------------
+FROM cpu-base AS base
+
+COPY --chmod=0777 . /intro-to-python
+
+ENTRYPOINT ["/intro-to-python/brev/entrypoint.bash", "jupyter"]

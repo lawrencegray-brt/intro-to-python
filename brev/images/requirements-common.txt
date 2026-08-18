@@ -1,0 +1,11 @@
+# Everything the course notebooks import beyond the standard library
+requests
+
+# Jupyter
+jupyter
+jupyterlab >= 4.2
+jupyterlab-execute-time
+ipywidgets
+
+# Testing
+pytest
