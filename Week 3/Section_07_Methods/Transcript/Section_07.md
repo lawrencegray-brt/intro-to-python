@@ -1,0 +1,3 @@
+# Methods
+
+"Welcome to the section on methods in our course. Methods are essential tools that allow specific actions on data types. Throughout this section, we'll explore how methods differ from functions, understand their structure, and practice using them with both strings and data structures like lists and dictionaries. By the end, you'll possess a solid foundation in employing methods to streamline your coding tasks and enhance the functionality of your programs."

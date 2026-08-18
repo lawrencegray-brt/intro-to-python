@@ -1,0 +1,349 @@
+We want to create better Lessons and I found that this requires more hints and context.  Here is a prop to do this!
+This is only for the Functions section.
+
+# Assignment Creation Prompt Template
+
+Use this prompt to create comprehensive programming assignments with instructions and solutions notebooks:
+
+---
+
+## ASSIGNMENT CREATION PROMPT:
+
+**OPTION 1 - Create New Assignment:**
+**Create two Jupyter notebooks for a [TOPIC] programming assignment:**
+
+**OPTION 2 - Improve Existing Assignment:**
+**I have an existing instruction notebook and solutions notebook that need to be improved using this template. Analyze the provided notebooks and enhance them with:**
+
+### **Requirements for INSTRUCTIONS Notebook:**
+
+**Choose the appropriate format based on assignment type:**
+
+#### **For API/Data-Heavy Assignments** (like Blackjack with API calls):
+1. **API/Data Structure Documentation:**
+   - Include sample JSON responses, API endpoints, or data structures students will work with
+   - Show actual examples with explanations of key fields/properties
+   - Highlight important data types (strings vs integers, etc.)
+
+2. **Visual Game/Program Flow Diagram:**
+   - Create a Mermaid flowchart using ```mermaid``` code blocks
+   - Show decision points, loops, and program flow
+   - Include all major game states, user interactions, and logic branches
+   - Use clear labels and decision diamonds for conditionals
+
+#### **For Function-Based/Logic Assignments** (like Function Follies, Game Logic):
+1. **Problem Context & Examples:**
+   - Clear problem descriptions with real-world context
+   - Show expected input/output examples for each function
+   - Explain any domain-specific concepts (coin values, game rules, etc.)
+
+2. **Program Flow Visualization:**
+   - For simple functions: Show input → process → output diagrams
+   - For games: Create Mermaid flowcharts showing game rounds, scoring, winner determination
+   - For utilities: Show step-by-step logic flow
+
+#### **Universal Requirements:**
+
+3. **Enhanced Function Structure:**
+   - Provide function signatures with detailed docstrings
+   - Use fill-in-the-blank format: `__(1)__`, `__(2)__`, `___1___`, etc. (match existing format)
+   - Include any helper functions that are already complete
+
+4. **Comprehensive Hints for Each Fill-in-the-Blank:**
+   For each blank, provide:
+   - **Purpose**: What this code section should accomplish
+   - **Specific Examples**: Show exact function calls or variable assignments
+   - **Logic Structure**: Describe if/else, loops, or other control structures needed
+   - **Common Pitfalls**: Mention data type conversions, edge cases, etc.
+   - **Variable Names**: Suggest specific variable names to use
+
+5. **Testing Sections:**
+   After each function, include:
+   - **Function Testing**: Call the function with sample inputs
+   - **Output Display**: Show expected return values and types
+   - **Edge Cases**: Test boundary conditions (empty inputs, maximum values, etc.)
+   - **Integration Testing**: Test how functions work together
+   - **Interactive Testing**: For games, show sample gameplay scenarios
+
+6. **Challenge Section:**
+   - **Clear Requirements**: What enhancement to implement
+   - **Hints**: Specific guidance on approach
+   - **Expected Behavior**: Show example output or behavior
+   - **Implementation Notes**: Suggest where in existing code to make changes
+
+### **Requirements for SOLUTIONS Notebook:**
+
+1. **Complete Working Code:**
+   - All fill-in-the-blanks solved with clean, commented code
+   - Original solution matching the basic requirements
+
+2. **Challenge Solution:**
+   - Complete implementation of the challenge enhancement
+   - Clear comments explaining the enhanced logic
+   - Side-by-side comparison with original approach
+
+3. **Alternative Solutions (Optional):**
+   - Show different approaches to solving the same problem
+   - Enhanced versions with better UX, error handling, or features
+
+4. **Solution Documentation:**
+   - **Key Differences**: Explain what changed between versions
+   - **Code Explanations**: Comment complex logic sections
+   - **Benefits Analysis**: Why the enhanced version is better
+
+### **Specific Elements to Include:**
+
+#### **For API/Complex Assignments:**
+1. **Mermaid Diagram Format:**
+   ```mermaid
+   graph TD
+       A[Start] --> B{Decision?}
+       B -->|Yes| C[Action 1]
+       B -->|No| D[Action 2]
+       C --> E[End]
+       D --> E
+   ```
+
+#### **For Function/Game Assignments:**
+1. **Game Flow Mermaid Diagram:**
+   ```mermaid
+   graph TD
+       A[Start Game] --> B[Round 1]
+       B --> C{Player 1 Choice}
+       C --> D{Player 2 Choice}
+       D --> E[Compare & Determine Winner]
+       E --> F{More Rounds?}
+       F -->|Yes| G[Next Round]
+       F -->|No| H[Determine Overall Winner]
+   ```
+
+2. **Function Logic Diagram:**
+   ```mermaid
+   graph TD
+       A[Input Parameters] --> B[Validate Input]
+       B --> C[Process Logic]
+       C --> D[Return Result]
+   ```
+
+#### **Universal Testing Pattern:**
+```python
+# Testing Section for function_name()
+print("Testing function_name():")
+test_input = sample_data
+result = function_name(test_input)
+print(f"Input: {test_input}")
+print(f"Output: {result}")
+print(f"Type: {type(result)}")
+
+# Test edge cases
+print("\\nTesting edge cases:")
+edge_case_result = function_name(edge_case_input)
+print(f"Edge case result: {edge_case_result}")
+print()
+```
+
+#### **Enhanced Hint Format:**
+```python
+# __(N)__ or ___N___ Description of what to implement
+# Hint: Specific guidance on approach
+# Example: variable_name = function_call(parameters)
+# Logic: Use if/elif/else or for/while loops as needed
+# Remember: Important considerations or common mistakes
+# Variables: Suggest specific variable names
+__(N)__ or ___N___
+```
+
+#### **Challenge Formats:**
+
+**For Function Assignments:**
+```markdown
+## 🚀 CHALLENGE: [Challenge Name]
+
+**Current Functions:** Brief description of what students have built
+
+**Your Challenge:** Add a new function or enhance existing ones
+
+### Requirements:
+1. Specific technical requirement 1
+2. Specific technical requirement 2
+3. Specific technical requirement 3
+
+### Function Signature:
+```python
+def new_function(param1, param2):
+    \"\"\"
+    Description of what function should do
+    \"\"\"
+    pass
+```
+
+### Expected Usage:
+```python
+print(new_function(test_input))  # Expected output
+```
+```
+
+**For Game Assignments:**
+```markdown
+## 🚀 CHALLENGE: [Game Enhancement]
+
+**Current Game:** Description of basic game mechanics
+
+**Your Challenge:** Add new features or game modes
+
+### New Features:
+1. Feature 1 with specific mechanics
+2. Feature 2 with specific requirements
+3. Feature 3 with implementation hints
+
+### Enhanced Scoring:
+- New scoring rules
+- Bonus point conditions
+- Tie-breaking mechanisms
+
+### Expected Behavior:
+```
+Example of enhanced gameplay
+```
+```
+
+---
+
+## USAGE EXAMPLES:
+
+### **For Creating New Assignments:**
+
+#### **For API-Heavy Assignments:**
+"Create two Jupyter notebooks for a **Weather API Dashboard** programming assignment using the template above. Include API calls to OpenWeatherMap, mermaid flowchart of data fetching and display logic, comprehensive testing for temperature conversion functions, and a challenge to implement weather alerts and 7-day forecasting."
+
+#### **For Function Practice Assignments:**
+"Create two Jupyter notebooks for **Python Function Practice** exercises using the template above. Include problems like calculating piggy bank totals, filtering movie lists by genre, and weather recommendations. Add comprehensive testing for each function and a challenge to create a multi-step calculator function."
+
+#### **For Simple Game Assignments:**
+"Create two Jupyter notebooks for a **Number Guessing Game** assignment using the template above. Include game logic with rounds, scoring, player input handling, and a mermaid flowchart showing game flow. Add testing for game functions and a challenge to implement difficulty levels and power-ups."
+
+#### **For Logic/Comparison Games:**
+"Create two Jupyter notebooks for a **Character Battle Game** like Circus Showdown using the template above. Include character power comparisons, round-based gameplay, winner determination logic, and comprehensive testing. Add a challenge to implement special abilities and tournament brackets."
+
+### **For Improving Existing Assignments:**
+
+"I have existing instruction and solutions notebooks for a [TOPIC] assignment that need improvement. Please analyze the provided notebooks and enhance them using the template above by:
+
+1. **Identifying the assignment type** (API/Function Practice/Game/Logic) from the existing content
+2. **Adding comprehensive hints** for all existing fill-in-the-blanks
+3. **Creating appropriate flow diagrams** using Mermaid syntax
+4. **Adding testing sections** after each function with edge cases
+5. **Enhancing documentation** with examples and explanations
+6. **Adding a meaningful challenge** that builds on the existing assignment
+7. **Improving the solutions** with better comments and alternative approaches
+8. **Maintaining the existing structure** and fill-in-the-blank numbering format
+
+Please preserve all original function signatures, game rules, and core logic while significantly improving the learning experience."
+
+---
+
+## ASSIGNMENT TYPE IDENTIFICATION:
+
+### **API/Data-Heavy Assignments** (like Blackjack):
+- Uses external APIs or complex data structures
+- Requires parsing JSON responses
+- Has asynchronous operations or network calls
+- Benefits from API documentation and response examples
+
+### **Function Practice Assignments** (like Function Follies):
+- Multiple independent functions to implement
+- Each function solves a specific problem
+- Focuses on parameter handling and return values
+- Good for practicing basic programming concepts
+
+### **Simple Game Assignments** (like Number Duel):
+- Game logic with rounds and scoring
+- Player input and decision-making
+- Mathematical operations or comparisons
+- State management across rounds
+
+### **Logic/Comparison Games** (like Circus Showdown):
+- Character/item comparisons
+- Dictionary/data structure usage
+- Simple rule-based winner determination
+- Tournament or multi-round formats
+
+---
+
+## CUSTOMIZATION NOTES:
+
+### **For New Assignments:**
+- **Replace [TOPIC]** with your specific assignment (e.g., "Weather API Dashboard", "Text Adventure Game", "Python Function Practice")
+- **Choose appropriate format** based on assignment type (API vs Function vs Game vs Logic)
+- **Adjust complexity** based on student level (beginner, intermediate, advanced)
+
+### **For Existing Assignment Improvements:**
+- **Preserve original structure** while adding comprehensive enhancements
+- **Match existing blank numbering** system (`__(1)__` vs `___1___`) as shown in provided notebooks
+- **Maintain original function signatures** and core game mechanics
+- **Identify assignment type** automatically from existing content
+- **Add enhancements without breaking** existing student workflows
+
+### **Universal Customizations:**
+- **Modify testing depth** based on course focus (more testing for software engineering courses)
+- **Add domain-specific elements** (web scraping, database operations, machine learning, etc.)
+- **Include relevant libraries/frameworks** for your specific assignment topic
+- **Adjust challenge difficulty** to match student skill level
+
+---
+
+## QUALITY CHECKLIST:
+
+### **For New Assignments:**
+**Instructions Notebook:**
+- [ ] Appropriate format chosen based on assignment type (API vs Function vs Game)
+- [ ] Clear problem context with real-world examples
+- [ ] Mermaid flowchart showing program/game logic (when applicable)
+- [ ] Detailed hints for every fill-in-the-blank
+- [ ] Comprehensive testing after each function with edge cases
+- [ ] Engaging challenge with clear requirements and expected behavior
+
+**Solutions Notebook:**
+- [ ] Complete working original solution matching all blanks
+- [ ] Enhanced challenge solution with explanations
+- [ ] Clear documentation of differences between versions
+- [ ] Multiple approaches where applicable (basic vs enhanced)
+- [ ] Clean, commented, production-ready code
+
+### **For Existing Assignment Improvements:**
+**Enhanced Instructions Notebook:**
+- [ ] Assignment type correctly identified from existing content
+- [ ] All original fill-in-the-blanks preserved with enhanced hints
+- [ ] Comprehensive testing sections added after each function
+- [ ] Appropriate Mermaid flow diagram created for the assignment type
+- [ ] Meaningful challenge added that builds on existing content
+- [ ] Better documentation and examples added throughout
+- [ ] Original structure and numbering format maintained
+
+**Enhanced Solutions Notebook:**
+- [ ] All original solutions preserved and improved with better comments
+- [ ] Challenge solution implemented with clear explanations
+- [ ] Alternative solution approaches shown where applicable
+- [ ] Code quality improved (variable names, structure, readability)
+- [ ] Testing demonstrations added to show functions work correctly
+- [ ] Comparison explanations between basic and enhanced versions
+
+## ASSIGNMENT COMPLEXITY GUIDE:
+
+### **Beginner Level:**
+- Simple functions with clear inputs/outputs
+- Basic mathematical operations
+- String manipulation and formatting
+- List filtering and basic data structures
+
+### **Intermediate Level:**
+- Multi-step game logic
+- Dictionary operations and data validation
+- Error handling and edge cases
+- Object-oriented concepts (classes, methods)
+
+### **Advanced Level:**
+- API integration and JSON parsing
+- Complex algorithms and optimization
+- Database operations and file handling
+- Advanced data structures and design patterns
